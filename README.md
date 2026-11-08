@@ -10,6 +10,12 @@ scene from the **Showcase** group in the Example menu. Each scene has Pause, Ste
 Reduced-motion still. To open one scene directly, add `?example=<name>` to the URL, for example
 [`?example=graph-grow`](https://az9713.github.io/stageshow-showcase/?example=graph-grow).
 
+## Inspiration
+
+This project was inspired by the AI LABS YouTube video
+[Head Of Design At X's New Claude Skill Is Insane](https://www.youtube.com/watch?v=of628n5754g), which introduces
+Benji Taylor's Stageshow skill and its design process.
+
 ## About this repository
 
 The Stageshow skill, kit, playground and verification scripts come from the upstream repository
