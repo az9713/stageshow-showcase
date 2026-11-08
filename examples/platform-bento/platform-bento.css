@@ -1,0 +1,390 @@
+/* All rules belong to this example, including its responsive variants. */
+.platform-bento {
+  /* The page is the ground (#0f172a). The tiles step up one surface; what
+     sits in them steps up again or sinks back to the page color. */
+  --pad: 28px;
+  --gap: 16px;
+  --ground: #0f172a;
+  --tile: #1e293b;
+  --edge: #334155;
+  --ink: #e2e8f0;
+  --ink-2: #cbd5e1;
+  --ink-3: #94a3b8;
+  --accent: #fb923c;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  container-type: inline-size;
+  box-sizing: border-box;
+  padding: var(--gap);
+  background: var(--ground);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  & .pb-grid {
+    display: grid;
+    gap: var(--gap);
+    max-width: 1100px;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 400px 300px 320px 310px 280px;
+    grid-template-areas: 'hero' 'hooks' 'plugins' 'mcp' 'agents';
+  }
+
+  /* A docs column: the hero across the top, then pairs */
+  @container (min-width: 600px) {
+    & .pb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 380px 330px 310px;
+      grid-template-areas: 'hero hero' 'hooks plugins' 'mcp agents';
+    }
+  }
+
+  /* Full width: hero and strip */
+  @container (min-width: 900px) {
+    & .pb-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: 380px 320px;
+      grid-template-areas: 'hero hero hooks' 'plugins mcp agents';
+    }
+  }
+
+  @container (max-width: 599px) {
+    & .pb-grid {
+      --pad: 24px;
+    }
+  }
+
+  /* ---- The tile: one frame for all five ---- */
+
+  & .pb-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--tile);
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.08);
+  }
+
+  & .pb-tile--hero { grid-area: hero; }
+  & .pb-tile--hooks { grid-area: hooks; }
+  & .pb-tile--plugins { grid-area: plugins; }
+  & .pb-tile--mcp { grid-area: mcp; }
+  & .pb-tile--agents { grid-area: agents; }
+
+  /* Run-in copy: the bold lead and its gray continuation at one size */
+  & .pb-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 300px;
+    margin: 0;
+    padding: 24px var(--pad) 0;
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: -0.012em;
+    color: var(--ink-3);
+    text-wrap: pretty;
+  }
+
+  & .pb-copy b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  & .pb-tile--hero .pb-copy {
+    max-width: 460px;
+  }
+
+  /* ---- Pictures: pinned to the tile's bottom, cropped by the tile ---- */
+
+  & .pb-picture {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  & .pb-stage .ss-stage {
+    overflow: hidden;
+    background: transparent;
+  }
+
+  /* ---- Skills (hero): the slash picker, chromeless, off right and bottom ---- */
+
+  & .pb-term {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-2);
+  }
+
+  & .pb-picker {
+    position: absolute;
+    top: 0;
+    left: var(--pad);
+    right: -40px;
+    height: 360px;
+    box-sizing: border-box;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--ground);
+    box-shadow: inset 0 0 0 1px var(--edge), 0 24px 48px -20px rgba(2, 6, 23, 0.7);
+  }
+
+  & .pb-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px #475569;
+  }
+
+  & .pb-sigil {
+    color: var(--ink-3);
+  }
+
+  & .pb-typed {
+    color: var(--ink);
+  }
+
+  & .pb-typed .ss-term__caret {
+    background: var(--ink-2);
+  }
+
+  & .pb-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+
+  & .pb-skill {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 20px;
+    min-height: 32px;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  & .pb-skill[data-on] {
+    background: rgba(251, 146, 60, 0.12);
+  }
+
+  & .pb-skill-name {
+    white-space: nowrap;
+    color: var(--ink-2);
+  }
+
+  & .pb-skill[data-on] .pb-skill-name {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  & .pb-skill-desc {
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  & .pb-skill-fill {
+    display: flex;
+    align-items: center;
+    height: 18px;
+  }
+
+  /* Phone column: the description goes under its command, on the lit row only */
+  & .pb-picker[data-layout='compact'] {
+    padding: 14px 14px;
+  }
+
+  & .pb-picker[data-layout='compact'] .pb-skill {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+    padding: 7px 12px;
+  }
+
+  & .pb-picker[data-layout='compact'] .pb-skill-fill {
+    display: none;
+  }
+
+  & .pb-picker[data-layout='compact'] .pb-skill-desc {
+    max-width: 250px;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  /* ---- Hooks (object): one output line on the tile ground ---- */
+
+  /* A terminal panel one gutter under the copy, off the right and bottom
+     edges: earlier session lines above, the hook output last and lit, one
+     gutter above the tile's bottom edge */
+  & .pb-hook {
+    position: absolute;
+    top: 0;
+    left: var(--pad);
+    right: -40px;
+    bottom: -40px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 18px 20px calc(40px + var(--pad)) 16px;
+    border-radius: 14px;
+    background: var(--ground);
+    box-shadow: inset 0 0 0 1px var(--edge), 0 24px 48px -20px rgba(2, 6, 23, 0.7);
+  }
+
+  & .pb-hook-before {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  & .pb-hook-out {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    line-height: 18px;
+  }
+
+  & .pb-hook-event {
+    color: var(--ink-3);
+  }
+
+  & .pb-hook-line {
+    white-space: nowrap;
+    color: var(--ink-2);
+  }
+
+  & .pb-hook-strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ---- Plugins (window): pinned, off the bottom ---- */
+
+  & .pb-window {
+    position: absolute;
+    top: 0;
+    left: var(--pad);
+    right: var(--pad);
+    height: 260px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  & .pb-plugins {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px;
+    --ss-row-title: 13px;
+  }
+
+  /* The list's section label, filler */
+  & .pb-plugins-label {
+    display: flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+  }
+
+  /* Enabled, in neutral slate: orange belongs to the hero alone */
+  & .pb-plugins .ss-toggle {
+    --ss-accent: #cbd5e1;
+  }
+
+  & .pb-plugins .ss-toggle[data-on] .ss-toggle__knob {
+    background: #334155;
+    box-shadow: none;
+  }
+
+  & .pb-mono {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* ---- MCP servers (snippet): the file on the tile ground ---- */
+
+  & .pb-file {
+    position: absolute;
+    top: 0;
+    left: var(--pad);
+    right: 0;
+  }
+
+  & .pb-file-head {
+    margin-bottom: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-3);
+  }
+
+  & .pb-code {
+    --ss-code-key: var(--ink-2);
+    --ss-code-str: var(--ink-2);
+    --ss-code-num: var(--ink-2);
+    --ss-code-fn: var(--ink-2);
+    font: 15px/26px var(--mono);
+    color: var(--ink-3);
+  }
+
+  & .pb-code .ss-code__num {
+    width: 22px;
+    padding-right: 6px;
+    text-align: left;
+    color: #475569;
+  }
+
+  & .pb-code .ss-code__mark {
+    width: 6px;
+  }
+
+  & .pb-code .ss-code__line:nth-child(3) .ss-code__text,
+  & .pb-code .ss-code__line:nth-child(4) .ss-code__text {
+    color: var(--ink);
+  }
+
+  /* ---- Subagents (diagram) ---- */
+
+  & .pb-agent {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: #273449;
+    box-shadow: inset 0 0 0 1px var(--edge);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  & .pb-agent--lead {
+    position: absolute;
+    top: calc(50% - 31px);
+    left: var(--pad);
+    background: #334155;
+    box-shadow: inset 0 0 0 1px #475569;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  & .pb-agents {
+    position: absolute;
+    top: calc(50% - 79px);
+    right: var(--pad);
+    width: 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  & .pb-line {
+    --ss-accent: #64748b;
+  }
+}

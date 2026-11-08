@@ -1,0 +1,264 @@
+/* graph-grow: files become a knowledge graph; one hub emerges */
+
+.gg .ss-stage {
+  --ss-canvas: #172033;
+  --ss-surface: #1e293b;
+  --ss-chrome: #1e293b;
+  --ss-raised: #273449;
+  --ss-well: #0f172a;
+  --ss-line: #334155;
+  --ss-line-faint: #263349;
+  --ss-text-strong: #e2e8f0;
+  --ss-text: #cbd5e1;
+  --ss-text-faint: #94a3b8;
+  --ss-icon: #94a3b8;
+  --ss-accent: #fb923c;
+  --ss-success: #2dd4bf;
+  --gg-edge: #475569;
+  --gg-hub: #fb923c;
+  --gg-hub-edge: color-mix(in srgb, #fb923c 62%, #1e293b);
+  background: #0f172a;
+  overflow: hidden;
+}
+
+/* The hero window: corner bleed, one 40px gutter top and left */
+.gg .gg-window {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 900px;
+  height: 440px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.gg .gg-window--compact {
+  left: 16px;
+  top: 16px;
+  width: 400px;
+  height: 420px;
+}
+
+/* Header counts, after the title */
+.gg .gg-counts {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-left: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ss-text-faint);
+  white-space: nowrap;
+}
+
+.gg .gg-counts__n {
+  display: inline-flex;
+  justify-content: flex-end;
+  min-width: 2ch;
+  color: var(--ss-text-strong);
+  font-weight: 500;
+}
+
+.gg .gg-counts__sep {
+  margin: 0 1px;
+}
+
+/* The file chip: a list item and, on the canvas, a node */
+.gg .gg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  background: var(--ss-raised);
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+  font-family: var(--ss-mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+  transition: opacity 0.3s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.gg .gg-chip__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ss-text-faint);
+  transition: background 0.2s ease;
+}
+
+/* A source whose chip has left for the canvas: its outline stays */
+.gg .gg-chip[data-ghost] {
+  background: var(--ss-canvas);
+  color: var(--ss-text-faint);
+}
+
+.gg .gg-chip[data-ghost] .gg-chip__dot {
+  background: #475569;
+}
+
+/* Sidebar: the source list */
+.gg .gg-side {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 8px 0;
+}
+
+.gg .gg-side__head {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  margin-bottom: 2px;
+}
+
+/* Compact: the sources as a strip over the canvas */
+.gg .gg-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--ss-canvas);
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.gg .gg-strip__line {
+  display: flex;
+  gap: 6px;
+}
+
+.gg .gg-title {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.gg .gg-strip__item {
+  display: inline-flex;
+}
+
+/* The canvas */
+.gg .gg-window .ss-window__body {
+  background-color: var(--ss-surface);
+}
+
+.gg .gg-canvas {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #2a3a52 1px, transparent 1.4px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+}
+
+.gg .gg-canvas--compact {
+  position: absolute;
+  inset: 78px 0 0 0;
+}
+
+.gg .gg-graph {
+  position: absolute;
+  inset: 0;
+}
+
+/* Edges sit under the nodes, in a quiet ink */
+.gg .gg-edge {
+  z-index: 1;
+}
+
+.gg .gg-edge .ss-connector__line {
+  stroke: var(--gg-edge);
+  stroke-width: 1.25;
+  transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease, stroke 0.3s ease;
+}
+
+.gg .gg-edge:not([data-show]) .ss-connector__line {
+  transition: opacity 0.25s ease, stroke-dashoffset 0s 0.25s, stroke 0.3s ease;
+}
+
+.gg .gg-graph[data-lit] .gg-edge--hub .ss-connector__line {
+  stroke: var(--gg-hub-edge);
+}
+
+/* Nodes */
+.gg .gg-node {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease;
+}
+
+.gg .gg-node--chip {
+  visibility: hidden;
+  line-height: 0;
+}
+
+.gg .gg-node--chip[data-on] {
+  visibility: visible;
+}
+
+.gg .gg-node--dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+  box-shadow: 0 0 0 3px var(--ss-surface);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+}
+
+.gg .gg-node--dot[data-on] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.gg .gg-node[data-out] {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  transition: transform 0.35s cubic-bezier(0.45, 0, 0.1, 1), opacity 0.3s ease;
+}
+
+/* The hub, lit */
+.gg .gg-node[data-hub] {
+  z-index: 3;
+}
+
+.gg .gg-graph[data-lit] .gg-node[data-hub] .gg-chip {
+  background: color-mix(in srgb, #fb923c 18%, #1e293b);
+  box-shadow: inset 0 0 0 1px var(--gg-hub);
+  color: #fdba74;
+}
+
+.gg .gg-graph[data-lit] .gg-node[data-hub] .gg-chip__dot {
+  background: var(--gg-hub);
+}
+
+/* The label pinned under the hub */
+.gg .gg-label {
+  position: absolute;
+  z-index: 4;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--ss-raised);
+  box-shadow: inset 0 0 0 1px var(--ss-line), 0 6px 16px -6px rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.3s ease, transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.gg .gg-label[data-show] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

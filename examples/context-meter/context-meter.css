@@ -1,0 +1,261 @@
+/* context-meter: a terminal session whose context meter fills, hands off and clears */
+
+.cm .ss-stage {
+  overflow: hidden;
+  background: #0f172a;
+  --ss-text-strong: #e2e8f0;
+  --ss-text: #cbd5e1;
+  --ss-text-faint: #94a3b8;
+  --ss-line: #334155;
+  --ss-ink-2: rgba(203, 213, 225, 0.12);
+  --ss-ink-3: rgba(203, 213, 225, 0.17);
+  --ss-ink-5: rgba(203, 213, 225, 0.3);
+}
+
+/* Wide: inset top and left, off the bottom, its right edge left on stage for
+   the file card to straddle. Compact: corner bleed, off the right and bottom */
+.cm .cm-win {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 560px;
+  height: 352px;
+  --ss-term-bg: #1e293b;
+  box-shadow: 0 0 0 1px #334155, var(--ss-shadow-hero);
+}
+
+.cm .ss-stage[data-layout="compact"] .cm-win {
+  left: 16px;
+  top: 16px;
+  width: 410px;
+  height: 344px;
+}
+
+.cm .cm-win .ss-term__title {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.cm .cm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  color: #cbd5e1;
+  font: 12.5px/20px var(--ss-mono);
+}
+
+.cm .ss-stage[data-layout="compact"] .cm-body {
+  font-size: 12px;
+}
+
+/* The status strip, under the title bar: the meter leads */
+.cm .cm-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  padding: 0 16px;
+  border-top: 1px solid #334155;
+  border-bottom: 1px solid #334155;
+  background: #172033;
+}
+
+.cm .cm-meter {
+  flex: none;
+  width: 168px;
+  background: #334155;
+}
+
+.cm .ss-stage[data-layout="compact"] .cm-meter {
+  width: 120px;
+}
+
+.cm .cm-meter[data-tone="ink"] { --ss-meter-tone: #94a3b8; }
+.cm .cm-meter[data-tone="warning"] { --ss-meter-tone: #fb923c; }
+
+.cm .cm-count {
+  flex: none;
+  min-width: 4ch;
+  color: #e2e8f0;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.cm .cm-count[data-hot] {
+  color: #fb923c;
+}
+
+.cm .cm-status-rest {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 20px;
+}
+
+/* The thread: top-anchored while it fits, then pinned to its foot so older
+   lines scroll up under the strip (column-reverse with a spacer) */
+.cm .cm-view {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  height: 222px;
+  padding: 0 16px 12px;
+  overflow: hidden;
+}
+
+.cm .ss-stage[data-layout="compact"] .cm-view {
+  height: 228px;
+  padding: 0 14px 12px;
+}
+
+.cm .cm-spacer {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.cm .cm-thread {
+  flex: none;
+  padding-top: 8px;
+}
+
+/* Fades the top edge only once lines have scrolled under it */
+.cm .cm-view::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 28px;
+  background: linear-gradient(#1e293b, rgba(30, 41, 59, 0));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.cm .cm-view[data-scrolled]::after {
+  opacity: 1;
+}
+
+.cm .cm-line {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding-top: 4px;
+  white-space: pre;
+}
+
+.cm .cm-line[data-kind="out"] {
+  padding-left: 2ch;
+}
+
+.cm .cm-mark {
+  flex: none;
+  width: 1ch;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.cm .cm-line[data-kind="out"] .cm-mark {
+  color: #64748b;
+}
+
+.cm .cm-prompt {
+  gap: 1ch;
+  padding-top: 10px;
+}
+
+.cm .cm-cmd {
+  color: #e2e8f0;
+}
+
+.cm .cm-prompt .ss-term__caret {
+  margin-left: -1ch;
+  background: #e2e8f0;
+}
+
+.cm .cm-done {
+  color: #e2e8f0;
+}
+
+.cm .cm-ok {
+  color: #2dd4bf;
+}
+
+/* The notice: one bordered block in the thread */
+.cm .cm-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1ch;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  width: fit-content;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.cm .ss-stage[data-layout="compact"] .cm-notice {
+  max-width: 300px;
+}
+
+.cm .cm-warn {
+  color: #fb923c;
+}
+
+.cm .cm-notice-text {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* The satellite: the handoff file, straddling the terminal's right edge
+   (the edge is at 600). It is there from frame one as the last handoff,
+   quiet and set back; when it is written it comes forward, and at /clear
+   it steps back again for the lean session to read */
+.cm .cm-file {
+  position: absolute;
+  left: 508px;
+  top: 132px;
+  width: 172px;
+  border-radius: 10px;
+  background: #1e293b;
+  box-shadow: 0 0 0 1px #334155, var(--ss-shadow-ground);
+  color: #94a3b8;
+  font: 12px/18px var(--ss-mono);
+  transform: translateY(6px) scale(0.94);
+  transform-origin: right top;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.1, 1), background-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+}
+
+.cm .cm-file[data-fresh] {
+  background: #273449;
+  box-shadow: 0 0 0 1px #3b4a61, var(--ss-shadow-satellite);
+  color: #cbd5e1;
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+}
+
+.cm .cm-file-name {
+  font-weight: 600;
+  transition: color 0.4s ease;
+}
+
+.cm .cm-file[data-fresh] .cm-file-name {
+  color: #e2e8f0;
+}
+
+.cm .cm-h {
+  white-space: nowrap;
+}
+
+.cm .cm-bl {
+  display: flex;
+  align-items: center;
+  height: 18px;
+}
+
+.cm .cm-hash {
+  color: #64748b;
+}

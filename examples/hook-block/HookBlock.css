@@ -1,0 +1,242 @@
+.hb .ss-stage {
+  overflow: hidden;
+  background: #0f172a;
+  --ss-canvas: #0f172a;
+  --ss-surface: #1e293b;
+  --ss-raised: #26344a;
+  --ss-line: #334155;
+  --ss-text-strong: #e2e8f0;
+  --ss-text: #cbd5e1;
+  --ss-text-faint: #94a3b8;
+  --ss-accent: #fb923c;
+  --ss-success: #2dd4bf;
+  --ss-term-ok: #2dd4bf;
+  --ss-term-path: #94a3b8;
+  --ss-term-sigil: #94a3b8;
+}
+
+/* One 32px gutter top, left and right; the terminal runs off the bottom and
+   its right edge carries the satellite, half outside (32 + 520, card 400 to 688) */
+.hb .hb-win {
+  position: absolute;
+  left: 32px;
+  top: 32px;
+  width: 520px;
+  height: 380px;
+  --ss-term-bg: #1e293b;
+  box-shadow: inset 0 0 0 1px #334155, 0 30px 60px -12px rgba(2, 6, 23, 0.7);
+}
+
+.hb .hb-win .ss-term__title {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.hb .hb-win .ss-term {
+  padding: 0 20px;
+  font-size: 14px;
+  line-height: 24px;
+  color: #cbd5e1;
+}
+
+/* The scrollback: pinned to its foot, a gutter above the crop; older lines
+   scroll up under a soft top edge as new ones arrive */
+.hb .hb-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 238px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+}
+
+.hb .hb-line {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  white-space: pre;
+}
+
+.hb .hb-hist {
+  transition: opacity 0.32s cubic-bezier(0.25, 0.8, 0.25, 1) var(--in, 0ms);
+}
+
+.hb .hb-line[data-group] {
+  padding-top: 8px;
+}
+
+/* Lines never shrink to fit the view; the oldest scroll off the top instead */
+.hb .hb-view > * {
+  flex-shrink: 0;
+}
+
+/* /clear: what is on screen leaves last line first, in one reverse stagger */
+.hb .hb-view[data-gone] > * {
+  opacity: 0;
+  transition: opacity 0.22s ease-in var(--out, 0ms);
+}
+
+.hb .hb-mark {
+  flex: none;
+  width: 2ch;
+  color: #94a3b8;
+}
+
+.hb .hb-mark--run,
+.hb .hb-mark--you {
+  color: #e2e8f0;
+}
+
+.hb .hb-out {
+  color: #94a3b8;
+}
+
+.hb .hb-out--strong {
+  color: #e2e8f0;
+}
+
+.hb .hb-pid {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.hb .hb-cmd {
+  color: #e2e8f0;
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  transition: color 0.3s ease-out, text-decoration-color 0.3s ease-out;
+}
+
+.hb .hb-cmd[data-struck] {
+  color: #64748b;
+  text-decoration-color: #94a3b8;
+}
+
+.hb .hb-ok {
+  flex: none;
+  width: 1ch;
+  margin-right: 10px;
+  color: #2dd4bf;
+}
+
+.hb .hb-typed {
+  color: #e2e8f0;
+}
+
+/* The hook's answer: the one lit block, under the call it stopped */
+.hb .hb-hook-wrap {
+  padding: 6px 0 2px 2ch;
+}
+
+.hb .hb-hook {
+  padding: 8px 12px 8px 10px;
+  border-radius: 6px;
+  background: #273449;
+  white-space: pre;
+}
+
+.hb .hb-hook__head {
+  display: flex;
+  color: #fb923c;
+  font-weight: 600;
+}
+
+.hb .hb-hook__x {
+  width: 1ch;
+  margin-right: 10px;
+  flex: none;
+}
+
+.hb .hb-hook__why {
+  padding-left: calc(1ch + 10px);
+  color: #cbd5e1;
+}
+
+/* Compact: the same terminal cropped closer for a 358 column */
+.hb .ss-stage[data-layout="compact"] .hb-win {
+  left: 16px;
+  top: 16px;
+  width: 420px;
+  height: 360px;
+}
+
+.hb .ss-stage[data-layout="compact"] .hb-win .ss-term {
+  padding: 0 16px;
+  font-size: 11px;
+  line-height: 19px;
+}
+
+.hb .ss-stage[data-layout="compact"] .hb-view {
+  height: 242px;
+}
+
+.hb .ss-stage[data-layout="compact"] .hb-line {
+  min-height: 19px;
+}
+
+/* Satellite: the hook's config, straddling the terminal's right edge, about
+   half outside. Opaque in both states: back, it is a darker surface with
+   quiet ink; forward, it lifts onto the raised surface and its ink comes up */
+.hb .hb-sat {
+  position: absolute;
+  left: 400px;
+  top: 104px;
+  width: 288px;
+  background: #1a2537;
+  box-shadow: inset 0 0 0 1px #334155, 0 10px 24px -12px rgba(2, 6, 23, 0.6);
+  transform: translateY(6px);
+  will-change: transform;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.6s cubic-bezier(0.45, 0, 0.1, 1);
+}
+
+.hb .hb-sat[data-show] {
+  background: #273449;
+  box-shadow: inset 0 0 0 1px #334155, 0 18px 40px -10px rgba(2, 6, 23, 0.75), 0 4px 10px -4px rgba(2, 6, 23, 0.5);
+  transform: none;
+  transition: background-color 0.4s ease 0.1s, box-shadow 0.6s ease 0.1s, transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s;
+}
+
+.hb .hb-sat__head {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  transition: color 0.4s ease;
+}
+
+.hb .hb-json {
+  font: 11px/20px var(--ss-mono);
+  color: #64748b;
+  white-space: pre;
+  transition: color 0.4s ease;
+}
+
+.hb .hb-json__l {
+  height: 20px;
+}
+
+.hb .hb-json__l[data-in] {
+  padding-left: 4ch;
+}
+
+.hb .hb-json .ss-bar {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hb .hb-key,
+.hb .hb-str {
+  color: #64748b;
+  transition: color 0.4s ease 0.1s;
+}
+
+.hb .hb-sat[data-show] .hb-sat__head,
+.hb .hb-sat[data-show] .hb-json {
+  color: #94a3b8;
+}
+
+.hb .hb-sat[data-show] .hb-key { color: #cbd5e1; }
+.hb .hb-sat[data-show] .hb-str { color: #cbd5e1; }
+.hb .hb-sat[data-show] .hb-json__hit .hb-str { color: #f8fafc; }

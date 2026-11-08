@@ -1,0 +1,191 @@
+/* All rules belong to this example. The set's dark look: page ground
+   #0f172a, surfaces step up to #1e293b, borders #334155, one orange accent,
+   teal only for the ok mark. */
+.mr {
+  & .ss-stage {
+    --ss-canvas: #172033;
+    --ss-surface: #1e293b;
+    --ss-chrome: #1e293b;
+    --ss-raised: #273449;
+    --ss-line: #334155;
+    --ss-line-faint: rgba(51, 65, 85, 0.6);
+    --ss-text-strong: #e2e8f0;
+    --ss-text: #cbd5e1;
+    --ss-text-faint: #94a3b8;
+    --ss-icon: #94a3b8;
+    --ss-icon-faint: #64748b;
+    --ss-accent: #fb923c;
+    --ss-success: #2dd4bf;
+    --ss-term-path: #94a3b8;
+    --ss-term-sigil: #fb923c;
+    --ss-term-ok: #2dd4bf;
+    --ss-term-dim: #64748b;
+    overflow: hidden;
+    background: #0f172a;
+  }
+
+  /* Three terminals at one height and top, one 20px gap. The middle one
+     is centered, in front, on a lighter surface; each neighbor runs off
+     its side by 60px (17%), past its traffic lights, the most the 242px
+     result card allows while it keeps about a 30px gutter. */
+  .mr-win {
+    --ss-term-bg: #111a2c;
+    position: absolute;
+    top: 32px;
+    width: 360px;
+    height: 420px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), var(--ss-shadow-window);
+  }
+
+  .mr-win--hero {
+    --ss-term-bg: #16213a;
+    left: 320px;
+    z-index: 1;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), var(--ss-shadow-hero);
+  }
+
+  .mr-win--hero .ss-term__title {
+    color: var(--ss-text);
+  }
+
+  .mr-win--left {
+    left: -60px;
+  }
+
+  .mr-win--right {
+    left: 700px;
+  }
+
+  .mr-win .ss-term {
+    gap: 6px;
+    padding: 10px 16px 16px;
+    font-size: 11px;
+    line-height: 17px;
+  }
+
+  .mr-line,
+  .mr-ask,
+  .mr-recall {
+    display: flex;
+    align-items: center;
+    min-height: 17px;
+    white-space: pre;
+  }
+
+  /* Output sits under the command, past the sigil */
+  .mr-line[data-indent] {
+    padding-left: calc(1ch + 8px);
+  }
+
+  .mr-ask {
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .mr-ask:first-child {
+    margin-top: 0;
+  }
+
+  .mr-sigil {
+    color: var(--ss-term-sigil);
+  }
+
+  .mr-q {
+    color: var(--ss-text-strong);
+  }
+
+  /* The ok mark is a glyph in the grid, in its own cell; the argument
+     keeps the two spaces a terminal prints before it */
+  .mr-recall {
+    gap: 8px;
+  }
+
+  .mr-mark {
+    width: 1ch;
+  }
+
+  .mr-call {
+    margin-right: 1ch;
+    color: var(--ss-text-strong);
+  }
+
+  .mr-arg {
+    color: var(--ss-text);
+  }
+
+  .mr-card {
+    justify-self: start;
+    align-self: start;
+    margin-left: calc(1ch + 8px);
+    padding: 8px 12px;
+    line-height: 16px;
+    white-space: pre;
+  }
+
+  .mr-card__title {
+    color: var(--ss-text-strong);
+  }
+
+  .mr-card__line {
+    color: var(--ss-text);
+  }
+
+  .mr-card__meta {
+    color: var(--ss-text-faint);
+  }
+
+  /* codex: a gutter column of filler before every line */
+  .mr-gline {
+    display: grid;
+    grid-template-columns: 63px auto;
+    align-items: center;
+    justify-items: start;
+  }
+
+  .mr-gline > .mr-ask {
+    margin-top: 0;
+  }
+
+  .mr-gline[data-ask] {
+    margin-top: 8px;
+  }
+
+  .mr-gline[data-ask]:first-child {
+    margin-top: 0;
+  }
+
+  /* Narrow: one session in focus. claude runs off the right; codex shows
+     only its right edge, the empty side of a terminal, so the cut takes no
+     words; grok is past the stage. */
+  .mr-earlier {
+    display: contents;
+  }
+
+  & .ss-stage[data-layout='compact'] .mr-earlier {
+    display: none;
+  }
+
+  & .ss-stage[data-layout='compact'] .mr-earlier + .mr-ask {
+    margin-top: 0;
+  }
+
+  & .ss-stage[data-layout='compact'] .mr-win {
+    top: 44px;
+  }
+
+  & .ss-stage[data-layout='compact'] .mr-win--left {
+    left: -336px;
+  }
+
+  & .ss-stage[data-layout='compact'] .mr-win--left .mr-gline {
+    grid-template-columns: 0 auto;
+  }
+
+  & .ss-stage[data-layout='compact'] .mr-win--hero {
+    left: 44px;
+  }
+
+  & .ss-stage[data-layout='compact'] .mr-win--right {
+    display: none;
+  }
+}

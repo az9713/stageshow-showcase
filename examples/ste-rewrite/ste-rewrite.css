@@ -1,0 +1,221 @@
+.ste .ss-stage {
+  --ss-canvas: #0f172a;
+  --ss-surface: #1e293b;
+  --ss-chrome: #1e293b;
+  --ss-raised: #253247;
+  --ss-line: #334155;
+  --ss-line-faint: #2a374b;
+  --ss-text-strong: #e2e8f0;
+  --ss-text: #cbd5e1;
+  --ss-text-faint: #94a3b8;
+  --ss-icon: #94a3b8;
+  --ss-ink-2: rgba(148, 163, 184, 0.12);
+  --ss-ink-3: rgba(148, 163, 184, 0.17);
+  --ss-ink-4: rgba(148, 163, 184, 0.24);
+  --ss-accent: #fb923c;
+  --ss-warning: #fb923c;
+  --ss-warning-soft: rgba(251, 146, 60, 0.16);
+  --ss-warning-text: #fb923c;
+  --ss-success: #2dd4bf;
+  --ss-success-soft: rgba(45, 212, 191, 0.14);
+  --ss-success-text: #2dd4bf;
+  --ss-shadow-hero: 0 0 0 1px #334155, 0 30px 60px -12px rgba(2, 6, 23, 0.7);
+  overflow: hidden;
+  background: #0f172a;
+  border-radius: 12px;
+
+  --gut: 72px;
+  --lh: 24px;
+}
+
+.ste .ss-stage[data-layout="compact"] {
+  --gut: 62px;
+  --lh: 22px;
+}
+
+/* The hero: corner bleed, inset top and left, off the right and bottom */
+.ste .ste-win {
+  position: absolute;
+  left: 44px;
+  top: 44px;
+  width: 800px;
+  height: 400px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.ste .ss-stage[data-layout="compact"] .ste-win {
+  left: 16px;
+  top: 16px;
+  width: 404px;
+  height: 340px;
+}
+
+.ste .ste-win .ss-window__bar {
+  border-bottom: 1px solid #334155;
+}
+
+.ste .ste-body {
+  background: var(--ss-surface);
+  padding: 22px 168px 0 24px;
+  font-size: 15px;
+  line-height: var(--lh);
+  color: var(--ss-text-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ste .ss-stage[data-layout="compact"] .ste-body {
+  padding: 16px 78px 0 14px;
+  font-size: 13.5px;
+  gap: 12px;
+}
+
+/* Filler prose sits in the text column, a gutter's width in */
+.ste .ste-para {
+  padding-left: var(--gut);
+}
+
+.ste .ste-line {
+  height: var(--lh);
+  display: flex;
+  align-items: center;
+}
+
+.ste .ste-h {
+  padding-left: var(--gut);
+  gap: 10px;
+}
+
+.ste .ste-mark {
+  color: var(--ss-text-faint);
+  font-weight: 600;
+}
+
+/* The sentence and its lint gutter */
+.ste .ste-block {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gut) minmax(0, 1fr);
+}
+
+.ste .ste-gut {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 14px;
+  padding-top: calc((var(--lh) - 20px) / 2);
+}
+
+.ste .ste-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.ste .ste-stack {
+  display: grid;
+  align-items: start;
+  transition: height 0.5s cubic-bezier(0.45, 0, 0.1, 1);
+}
+
+.ste .ste-old,
+.ste .ste-new {
+  grid-area: 1 / 1;
+}
+
+/* The old sentence lifts out; the new lines rise into its place */
+.ste .ste-old {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  will-change: transform;
+  transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.45, 0, 0.1, 1), visibility 0s linear 0.3s;
+}
+
+.ste .ste-old[data-on] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0.14s, 0.14s, 0s;
+  transition-duration: 0.4s, 0.5s, 0s;
+}
+
+.ste .ste-new {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease 0.1s, visibility 0s linear 0.32s;
+}
+
+.ste .ste-new[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.ste .ste-sel {
+  background: #3b4a63;
+  border-radius: 2px;
+}
+
+.ste .ste-end {
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.15em;
+}
+
+.ste .ste-sent {
+  position: relative;
+}
+
+.ste .ste-txt {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  will-change: transform;
+  transition: opacity 0.22s ease, transform 0.26s ease, visibility 0s linear 0.3s;
+}
+
+.ste .ste-new[data-on] .ste-txt {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0s;
+  transition-delay: 0.16s, 0.16s, 0s;
+}
+
+.ste .ste-new[data-on] .ste-b .ste-txt {
+  transition-delay: 0.26s, 0.26s, 0s;
+}
+
+/* The second counter sits in the gutter beside its own line */
+.ste .ste-gut2 {
+  position: absolute;
+  top: calc((var(--lh) - 20px) / 2);
+  right: calc(100% + 14px);
+  display: flex;
+  opacity: 0;
+  transform: translateY(-4px);
+  will-change: transform;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ste .ste-gut2[data-show] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Where the cursor rests: the empty margin right of the sentence */
+.ste .ste-rest {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+}
+
+.ste .ss-stage[data-layout="compact"] .ste-rest {
+  right: 6px;
+  top: auto;
+  bottom: calc(var(--lh) / 2);
+}

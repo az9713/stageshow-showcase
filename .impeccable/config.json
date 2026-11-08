@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "examples/video-slices/VideoSlices.css"
+        ],
+        "createdAt": "2026-11-08T06:37:42.555Z",
+        "reason": "Claude triage: L61 is a 4px inset top bar that draws a mini window title bar inside a filmstrip thumbnail, not a side accent on a card"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "examples/ste-rewrite/ste-rewrite.css"
+        ],
+        "createdAt": "2026-11-08T06:38:02.774Z",
+        "reason": "Claude triage: Stageshow demo; height transition on one small text stack so the paragraph below moves with the rewrite (stageshow motion.md: animate the relationship); passes film.mjs --gate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,282 @@
+/* All rules belong to this example. Dark set look: the page ground is
+   #0f172a, surfaces step up to #1e293b, borders #334155, one orange accent,
+   teal only for the ok verdicts. */
+.si {
+  & .ss-stage {
+    --gutter: 24px;
+    --ss-canvas: #172033;
+    --ss-surface: #1e293b;
+    --ss-chrome: #1e293b;
+    --ss-raised: #273449;
+    --ss-line: #334155;
+    --ss-line-faint: rgba(51, 65, 85, 0.6);
+    --ss-text-strong: #e2e8f0;
+    --ss-text: #cbd5e1;
+    --ss-text-faint: #94a3b8;
+    --ss-icon: #94a3b8;
+    --ss-icon-faint: #64748b;
+    --ss-accent: #fb923c;
+    --ss-success: #2dd4bf;
+    --ss-term-path: #94a3b8;
+    --ss-term-sigil: #fb923c;
+    --ss-term-ok: #2dd4bf;
+    --ss-term-dim: #64748b;
+    overflow: hidden;
+    background: #0f172a;
+  }
+
+  /* Corner bleed: one gutter from the top and left, off the right and bottom */
+  .si-terminal {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 820px;
+    height: 380px;
+    --ss-term-bg: #111a2c;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--ss-shadow-hero);
+  }
+
+  /* Pinned to the bottom as a terminal is: the content's foot a gutter
+     above the stage's edge, new lines push the session up under the bar,
+     which it fades under rather than being sliced */
+  .si-terminal .ss-term {
+    justify-content: flex-end;
+    gap: 0;
+    padding: 4px 14px 94px;
+    font-size: 11px;
+    line-height: 17px;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+  }
+
+  .si-past {
+    height: 17px;
+  }
+
+  .si-past__sigil {
+    color: var(--ss-term-dim);
+  }
+
+  .si-prompt {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .si-prompt .si-sigil {
+    flex: none;
+    width: 1ch;
+    margin: 0 9px 0 0;
+  }
+
+  .si-prompt--next {
+    margin-top: 8px;
+  }
+
+  .si-cmd,
+  .si-query {
+    transition: opacity 0.15s ease;
+  }
+
+  .si-cmd[data-clearing],
+  .si-query[data-clearing] {
+    opacity: 0;
+  }
+
+  .si-caret {
+    display: inline-block;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .si-caret[data-on] {
+    opacity: 1;
+  }
+
+  /* ---- Output: every line owns a 1ch mark cell ---- */
+
+  .si-line {
+    display: flex;
+    align-items: center;
+    white-space: pre;
+    color: var(--ss-text);
+  }
+
+  .si-mark {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1ch;
+    height: 17px;
+    margin-right: 9px;
+    color: var(--ss-term-dim);
+  }
+
+  .si-mark > * {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .si-mark[data-done] .ss-spinner,
+  .si-mark:not([data-done]) .si-tick {
+    opacity: 0;
+  }
+
+  .si-mark[data-tone='ok'] .si-tick {
+    color: var(--ss-term-ok);
+  }
+
+  .si-dim {
+    color: var(--ss-text-faint);
+  }
+
+  /* The fetch: a thin bar that fills once, then the line ticks */
+  .si-track {
+    position: relative;
+    flex: none;
+    width: 72px;
+    height: 4px;
+    margin-left: 12px;
+    border-radius: 2px;
+    background: #273449;
+    overflow: hidden;
+  }
+
+  .si-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #64748b;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(0.45, 0, 0.1, 1);
+  }
+
+  .si-fill[data-on] {
+    transform: scaleX(1);
+  }
+
+  .si-name {
+    flex: none;
+    width: 8ch;
+    color: var(--ss-text);
+  }
+
+  .si-verdict {
+    color: var(--ss-text-faint);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .si-verdict[data-on] {
+    opacity: 1;
+  }
+
+  .si-verdict[data-ok] {
+    color: var(--ss-text-strong);
+  }
+
+  .si-result {
+    color: var(--ss-text-strong);
+  }
+
+  /* ---- The picker: Claude Code's slash-command list, raised over the
+     terminal's empty lower right, pinned by its top edge ---- */
+
+  .si-picker {
+    top: 194px;
+    left: 312px;
+    width: 384px;
+    padding: 4px 4px 8px;
+    border-radius: 10px;
+    --ss-popover-bg: var(--ss-raised);
+    --ss-popover-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--ss-shadow-satellite);
+    font: 11px/17px var(--ss-mono);
+    font-variant-ligatures: none;
+  }
+
+  .si-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 6px;
+    white-space: pre;
+    transition: background-color 0.15s ease;
+    will-change: transform;
+  }
+
+  .si-pick__slash {
+    color: var(--ss-term-dim);
+  }
+
+  .si-pick__bar {
+    margin-left: 8px;
+  }
+
+  .si-pick[data-real] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    height: auto;
+    padding: 5px 10px;
+  }
+
+  .si-pick__name {
+    color: var(--ss-text-strong);
+    transition: color 0.15s ease;
+  }
+
+  .si-pick__desc {
+    color: var(--ss-text);
+  }
+
+  .si-pick[data-active] {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .si-pick[data-active] .si-pick__name {
+    color: var(--ss-accent);
+  }
+
+  /* ---- Compact: the terminal off the right and bottom, the command
+     soft-wrapped as a terminal does, the picker under the new prompt ---- */
+  & .ss-stage[data-layout='compact'] {
+    --gutter: 16px;
+  }
+
+  & .ss-stage[data-layout='compact'] .si-terminal {
+    width: 380px;
+    height: 400px;
+  }
+
+  & .ss-stage[data-layout='compact'] .si-terminal .ss-term {
+    padding: 4px 12px 194px;
+    font-size: 10.5px;
+  }
+
+  /* Two lines held from the first keystroke, so nothing below moves */
+  & .ss-stage[data-layout='compact'] .si-prompt--cmd {
+    min-height: 34px;
+  }
+
+  & .ss-stage[data-layout='compact'] .si-cmd {
+    max-width: 47ch;
+    white-space: pre-wrap;
+  }
+
+  & .ss-stage[data-layout='compact'] .si-picker {
+    top: 225px;
+    left: 30px;
+    width: 312px;
+    font-size: 10.5px;
+  }
+
+  & .ss-stage[data-layout='compact'] .si-pick {
+    height: 22px;
+  }
+
+  & .ss-stage[data-layout='compact'] .si-pick[data-real] {
+    height: auto;
+    white-space: normal;
+  }
+}

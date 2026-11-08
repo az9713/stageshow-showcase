@@ -1,0 +1,7 @@
+node_modules/
+playground/dist/
+.impeccable/hook.cache.json
+
+# Keep only the posters from the film folders; contact sheets and working stills stay local.
+film/*/*
+!film/*/poster*.png

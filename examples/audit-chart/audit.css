@@ -1,0 +1,189 @@
+/* The shared dark look: the page ground, surfaces a step up, one lit orange */
+.ac .ss-stage {
+  --ss-canvas: #0f172a;
+  --ss-surface: #1e293b;
+  --ss-chrome: #243247;
+  --ss-raised: #26354a;
+  --ss-line: #334155;
+  --ss-line-faint: #2a3749;
+  --ss-text-strong: #e2e8f0;
+  --ss-text: #cbd5e1;
+  --ss-text-faint: #94a3b8;
+  --ss-icon: #94a3b8;
+  --ss-icon-faint: #475569;
+  --ss-accent: #fb923c;
+  --ss-well: #0f172a;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+/* One window, inset at the top and both sides, running off the bottom */
+.ac-win {
+  position: absolute;
+  top: 40px;
+  left: 48px;
+  width: 864px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), var(--ss-shadow-hero);
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-win {
+  top: 16px;
+  left: 16px;
+  /* Off the right as well as the bottom, so the part in frame stays wider than tall */
+  width: 366px;
+}
+
+.ac-body {
+  display: grid;
+  align-content: start;
+  min-height: 440px;
+  padding: 28px 40px 60px;
+  background: var(--ss-surface);
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-body {
+  padding: 20px 20px 60px;
+}
+
+/* The readout: the count, then the rule and its detail as one item */
+.ac-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ac-trio {
+  display: grid;
+  gap: 4px;
+}
+
+.ac-value {
+  color: var(--ss-text-strong);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ac-names {
+  display: grid;
+  gap: 2px;
+}
+
+.ac-rule {
+  color: var(--ss-text-strong);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ac-detail {
+  color: var(--ss-text-faint);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.ac-sub {
+  flex: none;
+  padding-top: 6px;
+  color: var(--ss-text-faint);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-value {
+  font-size: 34px;
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-rule {
+  font-size: 14px;
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-detail {
+  font-size: 12px;
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-sub {
+  margin-bottom: 16px;
+  padding-top: 0;
+  font-size: 11px;
+}
+
+/* The plot: two faint rules, the column highlight, the bars, the baseline */
+.ac-plot {
+  position: relative;
+  margin-top: 30px;
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-plot {
+  margin-top: 22px;
+}
+
+.ac-grid,
+.ac-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ss-line-faint);
+}
+
+.ac-base {
+  bottom: 0;
+  background: var(--ss-line);
+}
+
+/* The column under the pointer: an opaque step lighter than the window,
+   springing from column to column */
+.ac-band {
+  border-radius: 8px;
+  background: #243247;
+}
+
+.ac-chart {
+  position: relative;
+}
+
+.ac-chart .ss-chart__bar {
+  fill: #475569;
+  transition:
+    fill 0.15s ease,
+    y 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+    height 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ac-plot[data-lit='0'] .ss-chart__bar:nth-child(1),
+.ac-plot[data-lit='1'] .ss-chart__bar:nth-child(2),
+.ac-plot[data-lit='2'] .ss-chart__bar:nth-child(3),
+.ac-plot[data-lit='3'] .ss-chart__bar:nth-child(4),
+.ac-plot[data-lit='4'] .ss-chart__bar:nth-child(5) {
+  fill: #fb923c;
+}
+
+/* Column labels, each centered under its bar */
+.ac-axis {
+  position: relative;
+  height: 16px;
+  margin-top: 10px;
+}
+
+.ac-label {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  color: var(--ss-text-faint);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.ac-label[data-on] {
+  color: var(--ss-text-strong);
+}
+
+.ac .ss-stage[data-layout='compact'] .ac-label {
+  font-size: 11px;
+}

@@ -1,0 +1,272 @@
+/* The shared dark look: the stage is the page (#0f172a), the window a step
+   up (#1e293b), raised parts another (#334155). One lit accent, orange, on
+   the composer's focus; teal only for the tool call's ok mark */
+.ba .ss-stage {
+  --ss-canvas: #0f172a;
+  --ss-well: #0f172a;
+  --ss-surface: #1e293b;
+  --ss-chrome: #1e293b;
+  --ss-raised: #334155;
+  --ss-line: #334155;
+  --ss-line-faint: rgba(51, 65, 85, 0.6);
+  --ss-text-strong: #e2e8f0;
+  --ss-text: #cbd5e1;
+  --ss-text-faint: #94a3b8;
+  --ss-icon: #94a3b8;
+  --ss-icon-faint: #64748b;
+  --ss-accent: #fb923c;
+  --ss-accent-soft: rgba(251, 146, 60, 0.18);
+  --ss-success: #2dd4bf;
+  --ss-shadow-hero: 0 0 0 1px #334155, 0 30px 60px -12px rgba(2, 6, 23, 0.7);
+  overflow: hidden;
+  background: #0f172a;
+}
+
+/* The rest point: empty title bar, between the title and New chat */
+.ba-rest {
+  position: absolute;
+  top: 48px;
+  left: 588px;
+  width: 1px;
+  height: 1px;
+}
+
+/* Pinned top and sides, off the bottom just under the composer */
+.ba-win {
+  position: absolute;
+  top: 28px;
+  left: 56px;
+  width: 608px;
+  height: 340px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.ba-win .ss-window__bar {
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ba-win .ss-window__title {
+  color: var(--ss-text-strong);
+}
+
+.ba-new {
+  color: var(--ss-icon);
+}
+
+.ba-body {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  box-sizing: border-box;
+  /* The composer ends 28px above the stage's edge: the window runs off
+     below it, never at it */
+  padding: 16px 20px 56px;
+  background: var(--ss-surface);
+}
+
+/* A new chat: the exchange sits at the top under the title bar and grows
+   down toward the composer */
+.ba-thread {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 16px;
+  overflow: hidden;
+  transition: opacity 0.24s ease;
+}
+
+/* New chat swaps the body: the thread fades in place (a rise would carry
+   the question into the body's top padding) */
+.ba-thread[data-out] {
+  opacity: 0;
+}
+
+/* Each turn carries its own gap, so a closed Collapse takes no room */
+.ba-thread > .ss-collapse + .ss-collapse .ba-thinking,
+.ba-thread > .ss-collapse + .ss-collapse .ba-tool,
+.ba-thread > .ss-collapse + .ss-collapse .ba-a {
+  margin-top: 14px;
+}
+
+.ba-q {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ba-q .ss-text {
+  max-width: 76%;
+  white-space: normal;
+  text-wrap: pretty;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--ss-raised);
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.ba-thinking {
+  display: block;
+  color: var(--ss-text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* The tool call: a sunken row, the call on the left, what it returned on
+   the right, the mark in a fixed slot so nothing moves when it resolves */
+.ba-tool.ss-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  background: #0f172a;
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+}
+
+.ba-call {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--ss-mono);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ba-fn {
+  color: var(--ss-text-strong);
+}
+
+.ba-arg {
+  color: var(--ss-text-faint);
+}
+
+.ba-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ba-count {
+  color: var(--ss-text);
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0;
+  translate: 4px 0;
+  will-change: transform;
+  transition: opacity 0.25s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ba-count[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.ba .ss-check__tick {
+  stroke: #0f172a;
+}
+
+.ba-a {
+  display: grid;
+  gap: 10px;
+}
+
+.ba-stream {
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* A swatch before each hex value; part of the word, so it is laid out from
+   the start and arrives with it */
+.ba-stream > span:nth-child(6) { --sw: #0f172a; }
+.ba-stream > span:nth-child(8) { --sw: #1e293b; }
+.ba-stream > span:nth-child(10) { --sw: #e2e8f0; }
+.ba-stream > span:nth-child(12) { --sw: #fb923c; }
+.ba-stream > span:nth-child(14) { --sw: #2dd4bf; }
+
+.ba-stream > span:is(:nth-child(6), :nth-child(8), :nth-child(10), :nth-child(12), :nth-child(14)) > .ss-stream__w {
+  white-space: nowrap;
+}
+
+.ba-stream > span:is(:nth-child(6), :nth-child(8), :nth-child(10), :nth-child(12), :nth-child(14)) > .ss-stream__w::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 0.22);
+  vertical-align: -1px;
+}
+
+.ba-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  opacity: 0;
+  translate: 0 4px;
+  will-change: transform;
+  transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ba-sources[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.ba-source {
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+  color: var(--ss-text);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* Narrow: one 16px gutter on top and both sides, the window off the bottom
+   just under the composer, as wide as it is tall where it shows */
+.ba .ss-stage[data-layout='compact'] .ba-rest {
+  top: 35px;
+  left: 290px;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-win {
+  top: 16px;
+  left: 16px;
+  width: 326px;
+  height: 360px;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-body {
+  padding: 16px 16px 50px;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-thread {
+  padding-bottom: 12px;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-thread > .ss-collapse + .ss-collapse :is(.ba-thinking, .ba-tool, .ba-a) {
+  margin-top: 10px;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-q .ss-text {
+  max-width: 100%;
+  /* Narrower sides keep the sent words a clear 12px off the composer's
+     typed words as the message rises out of it */
+  padding: 8px 11px;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-stream {
+  line-height: 1.5;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-a {
+  gap: 8px;
+}
+
+.ba .ss-stage[data-layout='compact'] .ba-source {
+  padding: 3px 9px;
+}
